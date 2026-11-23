@@ -1,16 +1,57 @@
 ---
-import Social from './Social.astro';
+const year = new Date().getFullYear();
 ---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-copy">&copy; {year} Yoneda</span>
+    <nav class="footer-links">
+      <a href="https://github.com/fukuyoshi1103-bot" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.instagram.com/fukuyoshi111103" class="footer-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.youtube.com/@astrodotbuild" class="footer-link" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </nav>
+  </div>
+</footer>
+
 <style>
-  footer {
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+
+  .footer-inner {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 1.5rem var(--page-padding);
     display: flex;
-    gap: 1rem;
-    margin-top: 2rem;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-link {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+  }
+
+  .footer-link:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .footer-inner {
+      flex-direction: column;
+      gap: 1rem;
+    }
   }
 </style>
-
-<footer>
-  <Social platform="instagram" username="fukuyoshi111103" />
-  <Social platform="github" username="fukuyoshi1103-bot" />
-  <Social platform="youtube" username="astrodotbuild" />
-</footer>

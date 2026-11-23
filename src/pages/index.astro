@@ -1,7 +1,141 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const pageTitle = "Home Page";
 ---
-<BaseLayout pageTitle={pageTitle}>
-  <h2>私の素晴らしいブログのサブタイトル</h2>
+
+<BaseLayout pageTitle="Yoneda — Creative Journal">
+  <div class="home">
+
+    <section class="hero">
+      <div class="hero-content" data-parallax="0.12">
+        <span class="label">Creative Journal</span>
+        <h1 class="hero-title">
+          <span class="hero-line"><span>Curiosity,</span></span>
+          <span class="hero-line"><span>craft, and</span></span>
+          <span class="hero-line"><span>code.</span></span>
+        </h1>
+        <p class="hero-description reveal">
+          エンジニアリングとクリエイティブの交差点で、<br />
+          つくること、考えること、日々のことを記録する場所。
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider line-expand" />
+
+    <section class="home-section">
+      <div class="section-row reveal" data-parallax="0.04">
+        <h2 class="section-heading">Selected works</h2>
+        <a href="/works/" class="text-link">View all →</a>
+      </div>
+    </section>
+
+    <hr class="divider line-expand" />
+
+    <section class="home-section">
+      <div class="section-row reveal" data-parallax="0.04">
+        <h2 class="section-heading">Recent journal</h2>
+        <a href="/journal/" class="text-link">View all →</a>
+      </div>
+    </section>
+
+    <hr class="divider line-expand" />
+
+    <section class="about-teaser">
+      <div class="about-grid reveal">
+        <div class="about-content">
+          <h2 class="section-heading" style="margin-bottom: 1.5rem;">About</h2>
+          <p class="about-text">
+            ソフトウェアエンジニアとして働きながら、AIを使った制作やWebサイトの構築を続けています。このサイトは、技術的な制作物と日常の記録を一つの場所にまとめた個人的なジャーナルです。
+          </p>
+        </div>
+        <div class="about-link-area">
+          <a href="/about/" class="text-link">Read more →</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
 </BaseLayout>
+
+<style>
+  .home {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+  }
+
+  .hero {
+    padding: 8rem 0 6rem;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-top: 1.5rem;
+  }
+
+  .hero-description {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    line-height: 2;
+    margin-top: 2.5rem;
+    max-width: 32ch;
+  }
+
+  .home-section {
+    padding: 4rem 0;
+  }
+
+  .section-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .about-teaser {
+    padding: 4rem 0 2rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: end;
+  }
+
+  .about-text {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    line-height: 2;
+    max-width: 36ch;
+  }
+
+  .about-link-area {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .home-section {
+      padding: 3rem 0;
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .about-link-area {
+      justify-content: flex-start;
+    }
+  }
+</style>
