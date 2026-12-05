@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const categoryLabels: Record<string, string> = {
+  daily: 'Daily',
+  travel: 'Travel',
+  tech: 'Tech',
+  reading: 'Reading',
+  other: 'Other',
+};
+
+function formatDate(date: Date) {
+  return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+}
+---
+
+<BaseLayout pageTitle="Journal — Yoneda">
+  <div class="journal-page">
+
+    <header class="page-header reveal">
+      <h1 class="page-title">Journal</h1>
+      <p class="page-intro">
+        日常、旅行、趣味、技術、読書。<br />
+        テーマを限定しない個人的な記録。
+      </p>
+    </header>
+
+    <hr class="divider line-expand" />
+
+    {entries.length > 0 ? (
+      <div class="journal-list stagger-children">
+        {entries.map((entry) => (
+          <a href={`/journal/${entry.id}/`} class="journal-item">
+            <time class="journal-date">{formatDate(entry.data.date)}</time>
+            <div class="journal-body">
+              <span class="journal-title">{entry.data.title}</span>
+            </div>
+            <span class="journal-category">{categoryLabels[entry.data.category] ?? entry.data.category}</span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state reveal">
+        <p>まだ記事がありません。</p>
+      </div>
+    )}
+
+  </div>
+</BaseLayout>
+
+<style>
+  .journal-page {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+  }
+
+  .page-header {
+    padding: 6rem 0 4rem;
+  }
+
+  .journal-list {
+    padding: 1rem 0;
+  }
+
+  .journal-item {
+    display: grid;
+    grid-template-columns: 8rem 1fr auto;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .journal-item:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .journal-item:hover {
+    padding-left: 0.5rem;
+  }
+
+  .journal-date {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .journal-title {
+    font-size: 1rem;
+    color: var(--text);
+    transition: color 0.2s ease;
+  }
+
+  .journal-item:hover .journal-title {
+    color: var(--accent);
+  }
+
+  .journal-category {
+    font-size: 0.6875rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .empty-state {
+    padding: 4rem 0;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 640px) {
+    .page-header {
+      padding: 4rem 0 3rem;
+    }
+
+    .journal-item {
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+    }
+
+    .journal-date {
+      grid-column: 1 / -1;
+      font-size: 0.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return works.map((work) => ({
+    params: { slug: work.id },
+    props: { work },
+  }));
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+
+function formatDate(date: Date) {
+  return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+}
+---
+
+<BaseLayout pageTitle={`${work.data.title} — Works — Yoneda`}>
+  <article class="work-detail">
+
+    <a href="/works/" class="back-link">← Works</a>
+
+    <header class="article-header reveal">
+      <time class="article-date">{formatDate(work.data.date)}</time>
+      <h1 class="page-title">{work.data.title}</h1>
+      <p class="article-description">{work.data.description}</p>
+
+      <div class="article-meta">
+        {work.data.tech.length > 0 && (
+          <div class="meta-row">
+            <span class="meta-label">Tech</span>
+            <span class="meta-value">{work.data.tech.join(' · ')}</span>
+          </div>
+        )}
+        {work.data.url && (
+          <div class="meta-row">
+            <span class="meta-label">URL</span>
+            <a href={work.data.url} class="meta-link" target="_blank" rel="noopener noreferrer">{work.data.url}</a>
+          </div>
+        )}
+        {work.data.github && (
+          <div class="meta-row">
+            <span class="meta-label">GitHub</span>
+            <a href={work.data.github} class="meta-link" target="_blank" rel="noopener noreferrer">{work.data.github}</a>
+          </div>
+        )}
+      </div>
+    </header>
+
+    <hr class="divider line-expand" />
+
+    <div class="article-body prose reveal">
+      <Content />
+    </div>
+
+  </article>
+</BaseLayout>
+
+<style>
+  .work-detail {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .article-header {
+    padding-bottom: 3rem;
+  }
+
+  .article-date {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .article-description {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-top: 1.5rem;
+    max-width: var(--text-width);
+  }
+
+  .article-meta {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 2rem;
+    padding: 0.5rem 0;
+    font-size: 0.8125rem;
+  }
+
+  .meta-label {
+    color: var(--text-muted);
+    min-width: 5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.6875rem;
+  }
+
+  .meta-value {
+    color: var(--accent);
+  }
+
+  .meta-link {
+    color: var(--accent);
+    border-bottom: 1px solid transparent;
+    transition: border-bottom-color 0.2s ease;
+  }
+
+  .meta-link:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .article-body {
+    max-width: var(--text-width);
+    padding: 3rem 0 6rem;
+  }
+</style>

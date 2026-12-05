@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const works = (await getCollection('works')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+function formatDate(date: Date) {
+  return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}`;
+}
+---
+
+<BaseLayout pageTitle="Works — Yoneda">
+  <div class="works-page">
+
+    <header class="page-header reveal">
+      <h1 class="page-title">Works</h1>
+      <p class="page-intro">
+        Webサイト、アプリケーション、AIを活用した作品など、<br />
+        これまでの制作物をまとめています。
+      </p>
+    </header>
+
+    <hr class="divider line-expand" />
+
+    {works.length > 0 ? (
+      <div class="works-list stagger-children">
+        {works.map((work, i) => (
+          <a href={`/works/${work.id}/`} class="work-item">
+            <span class="work-num">{String(i + 1).padStart(2, '0')}</span>
+            <div class="work-body">
+              <h2 class="work-title">{work.data.title}</h2>
+              <p class="work-desc">{work.data.description}</p>
+              {work.data.tech.length > 0 && (
+                <span class="work-tech">{work.data.tech.join(' · ')}</span>
+              )}
+            </div>
+            <span class="work-date">{formatDate(work.data.date)}</span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state reveal">
+        <p>まだ作品がありません。</p>
+      </div>
+    )}
+
+  </div>
+</BaseLayout>
+
+<style>
+  .works-page {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+  }
+
+  .page-header {
+    padding: 6rem 0 4rem;
+  }
+
+  .works-list {
+    padding: 2rem 0;
+  }
+
+  .work-item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .work-item:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .work-item:hover {
+    padding-left: 0.5rem;
+  }
+
+  .work-num {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--border);
+  }
+
+  .work-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+    transition: color 0.2s ease;
+  }
+
+  .work-item:hover .work-title {
+    color: var(--accent);
+  }
+
+  .work-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .work-tech {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-top: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  .work-date {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .empty-state {
+    padding: 4rem 0;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 640px) {
+    .page-header {
+      padding: 4rem 0 3rem;
+    }
+
+    .work-item {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    .work-num {
+      display: none;
+    }
+
+    .work-date {
+      order: -1;
+      font-size: 0.75rem;
+    }
+  }
+</style>

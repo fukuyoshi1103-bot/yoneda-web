@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout pageTitle="About — Yoneda">
+  <div class="about-page">
+
+    <header class="page-header reveal">
+      <h1 class="page-title">About</h1>
+    </header>
+
+    <hr class="divider line-expand" />
+
+    <div class="about-content">
+
+      <section class="about-section reveal">
+        <h2 class="section-label">Profile</h2>
+        <div class="section-body">
+          <p>
+            ソフトウェアエンジニアとして働きながら、個人的な制作活動を続けています。
+            Webサイトやアプリケーションの開発を本業としつつ、AIを活用した映像制作やツール開発、ゲームのプロトタイプなど、興味の赴くままに手を動かしています。
+          </p>
+        </div>
+      </section>
+
+      <hr class="divider line-expand" />
+
+      <section class="about-section reveal">
+        <h2 class="section-label">Interests</h2>
+        <div class="section-body">
+          <p>
+            技術そのものだけでなく、技術を使って何をつくるかに関心があります。
+            AIと映像、プログラミングとデザインの交差点にあるものに惹かれます。
+          </p>
+          <p>
+            日常では、旅行、読書、映画、散歩など。
+            目に留まったものを写真に撮ったり、考えたことを書き留めたりしています。
+          </p>
+        </div>
+      </section>
+
+      <hr class="divider line-expand" />
+
+      <section class="about-section reveal">
+        <h2 class="section-label">This site</h2>
+        <div class="section-body">
+          <p>
+            このサイトは「Creative Journal」というコンセプトの個人サイトです。
+            技術的な制作物の公開と、日常の自由な記録を一つの場所にまとめています。
+          </p>
+          <p>
+            完成した作品だけでなく、制作の過程や試行錯誤、日々の発見も蓄積していく場所として運用しています。
+          </p>
+          <div class="site-tech">
+            <span class="tech-label">Built with</span>
+            <span class="tech-value">Astro · HTML · CSS · JavaScript</span>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider line-expand" />
+
+      <section class="about-section reveal">
+        <h2 class="section-label">Contact</h2>
+        <div class="section-body">
+          <div class="contact-links">
+            <a href="https://github.com/fukuyoshi1103-bot" class="contact-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.instagram.com/fukuyoshi111103" class="contact-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.youtube.com/@astrodotbuild" class="contact-link" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .about-page {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+  }
+
+  .page-header {
+    padding: 6rem 0 4rem;
+  }
+
+  .about-content {
+    padding-bottom: 4rem;
+  }
+
+  .about-section {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+  }
+
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .section-body {
+    max-width: var(--text-width);
+  }
+
+  .section-body p {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    line-height: 2;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .site-tech {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  .tech-label {
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tech-value {
+    font-size: 0.8125rem;
+    color: var(--accent);
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .contact-link {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    position: relative;
+    padding-bottom: 2px;
+    transition: color 0.2s ease;
+  }
+
+  .contact-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .contact-link:hover {
+    color: var(--accent);
+  }
+
+  .contact-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 640px) {
+    .page-header {
+      padding: 4rem 0 3rem;
+    }
+
+    .about-section {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding: 2.5rem 0;
+    }
+  }
+</style>

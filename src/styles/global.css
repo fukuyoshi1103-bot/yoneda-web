@@ -175,6 +175,107 @@ img {
   transform: scaleX(1);
 }
 
+.prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 3rem 0 1rem;
+  letter-spacing: 0.01em;
+}
+
+.prose h3 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin: 2rem 0 0.75rem;
+}
+
+.prose p {
+  margin-bottom: 1.5rem;
+}
+
+.prose ul,
+.prose ol {
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.prose code {
+  font-size: 0.875em;
+  background-color: var(--surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+
+.prose pre {
+  background-color: var(--surface);
+  padding: 1.5rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose a {
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+  transition: color 0.2s ease;
+}
+
+.prose a:hover {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+
+.prose hr {
+  border: none;
+  height: 1px;
+  background-color: var(--border);
+  margin: 3rem 0;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.page-intro {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  line-height: 2;
+  margin-top: 1.5rem;
+  max-width: 42ch;
+}
+
+.back-link {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .stagger-children > *,
