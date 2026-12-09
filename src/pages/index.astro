@@ -81,7 +81,7 @@ function formatDate(date: Date) {
         <div class="about-content">
           <h2 class="section-heading" style="margin-bottom: 1.5rem;">About</h2>
           <p class="about-text">
-            島根県益田市から、リモートワークでエンジニアをしています。落ち着いた日常のなかで、AIを使った制作や暮らしの記録を残しています。
+            島根県益田市から、リモートワークでエンジニアをしています。<br />落ち着いた日常のなかで、AIを使った制作や暮らしの記録を残しています。
           </p>
         </div>
         <div class="about-link-area">
@@ -196,21 +196,21 @@ function formatDate(date: Date) {
 
   .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr auto;
     gap: 3rem;
     align-items: end;
   }
 
   .about-text {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     color: var(--text-muted);
     line-height: 2;
-    max-width: 36ch;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .about-link-area {
     display: flex;
-    justify-content: flex-end;
     align-items: flex-end;
   }
 
