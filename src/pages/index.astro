@@ -20,6 +20,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </section>
 
+    <div class="hero-image-wrap reveal">
+      <div class="hero-image-inner" data-parallax="0.08">
+        <img src="/images/hero.webp" alt="" class="hero-image" loading="eager" />
+      </div>
+    </div>
+
     <hr class="divider line-expand" />
 
     <section class="home-section">
@@ -85,6 +91,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     line-height: 2;
     margin-top: 2.5rem;
     max-width: 32ch;
+  }
+
+  .hero-image-wrap {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    overflow: hidden;
+    margin-top: -2rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-image-inner {
+    overflow: hidden;
+    max-height: 56vh;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 56vh;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
   }
 
   .home-section {
