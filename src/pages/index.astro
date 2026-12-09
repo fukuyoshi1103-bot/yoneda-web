@@ -1,5 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const recentJournal = (await getCollection('journal'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const recentWorks = (await getCollection('works'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+function formatDate(date: Date) {
+  return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+}
 ---
 
 <BaseLayout pageTitle="Yoneda — Creative Journal">
@@ -27,18 +40,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <section class="home-section">
       <div class="section-row reveal" data-parallax="0.04">
-        <h2 class="section-heading">Recent journal</h2>
+        <h2 class="section-heading">Journal</h2>
         <a href="/journal/" class="text-link">View all →</a>
       </div>
+      {recentJournal.length > 0 && (
+        <div class="recent-list stagger-children">
+          {recentJournal.map((entry) => (
+            <a href={`/journal/${entry.id}/`} class="recent-item">
+              <time class="recent-date">{formatDate(entry.data.date)}</time>
+              <span class="recent-title">{entry.data.title}</span>
+            </a>
+          ))}
+        </div>
+      )}
     </section>
 
     <hr class="divider line-expand" />
 
     <section class="home-section">
       <div class="section-row reveal" data-parallax="0.04">
-        <h2 class="section-heading">Selected works</h2>
+        <h2 class="section-heading">Works</h2>
         <a href="/works/" class="text-link">View all →</a>
       </div>
+      {recentWorks.length > 0 && (
+        <div class="recent-list stagger-children">
+          {recentWorks.map((entry) => (
+            <a href={`/works/${entry.id}/`} class="recent-item">
+              <time class="recent-date">{formatDate(entry.data.date)}</time>
+              <span class="recent-title">{entry.data.title}</span>
+            </a>
+          ))}
+        </div>
+      )}
     </section>
 
     <hr class="divider line-expand" />
@@ -117,6 +150,44 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+  }
+
+  .recent-list {
+    margin-top: 1.5rem;
+  }
+
+  .recent-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .recent-item:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .recent-item:hover {
+    padding-left: 0.5rem;
+  }
+
+  .recent-date {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .recent-title {
+    font-size: 0.9375rem;
+    color: var(--text);
+    transition: color 0.2s ease;
+  }
+
+  .recent-item:hover .recent-title {
+    color: var(--accent);
   }
 
   .about-teaser {

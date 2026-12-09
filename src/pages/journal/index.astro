@@ -36,8 +36,8 @@ function formatDate(date: Date) {
       <div class="journal-list stagger-children">
         {entries.map((entry) => (
           <a href={`/journal/${entry.id}/`} class="journal-item">
-            <time class="journal-date">{formatDate(entry.data.date)}</time>
             <div class="journal-body">
+              <time class="journal-date">{formatDate(entry.data.date)}</time>
               <span class="journal-title">{entry.data.title}</span>
             </div>
             <span class="journal-category">{categoryLabels[entry.data.category] ?? entry.data.category}</span>
@@ -69,9 +69,8 @@ function formatDate(date: Date) {
   }
 
   .journal-item {
-    display: grid;
-    grid-template-columns: 8rem 1fr auto;
-    gap: 1.5rem;
+    display: flex;
+    justify-content: space-between;
     align-items: baseline;
     padding: 1.25rem 0;
     border-bottom: 1px solid var(--border);
@@ -87,10 +86,11 @@ function formatDate(date: Date) {
   }
 
   .journal-date {
+    display: block;
     font-family: var(--font-display);
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
-    white-space: nowrap;
+    margin-bottom: 0.25rem;
   }
 
   .journal-title {
@@ -109,6 +109,8 @@ function formatDate(date: Date) {
     letter-spacing: 0.1em;
     text-transform: uppercase;
     white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 1.5rem;
   }
 
   .empty-state {
@@ -120,16 +122,6 @@ function formatDate(date: Date) {
   @media (max-width: 640px) {
     .page-header {
       padding: 4rem 0 3rem;
-    }
-
-    .journal-item {
-      grid-template-columns: 1fr auto;
-      gap: 0.75rem;
-    }
-
-    .journal-date {
-      grid-column: 1 / -1;
-      font-size: 0.75rem;
     }
   }
 </style>

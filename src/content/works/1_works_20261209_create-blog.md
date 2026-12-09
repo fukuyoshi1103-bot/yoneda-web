@@ -1,14 +1,9 @@
 ---
 title: "Web開発ほぼ素人の僕が、AIを相棒にブログを作った話"
+description: "子どもの誕生をきっかけに、記録を残す場所がほしくなった。Web開発ほぼ素人の僕が、ChatGPTとClaude Codeを相棒にブログを作るまでの話。"
 date: "2026-12-09"
-category: "works"
 tags: ["ブログ制作", "AI開発", "Astro", "Claude Code"]
-stack: ["Astro", "HTML", "CSS", "JavaScript"]
-aiTools: ["ChatGPT", "Claude Code"]
-demoUrl: ""
-repoUrl: ""
-thumbnail: ""
-summary: "子どもの誕生をきっかけに、記録を残す場所がほしくなった。Web開発ほぼ素人の僕が、ChatGPTとClaude Codeを相棒にブログを作るまでの話。"
+tech: ["Astro", "HTML", "CSS", "JavaScript", "ChatGPT", "Claude Code"]
 ---
 
 子どもが生まれました。
@@ -44,7 +39,7 @@ HTMLやCSSは一度Progateで触ったことがありますが、
 
 Astroというのは、ブログみたいな情報を載せるサイトを作るのが得意なフレームワークです。
 
-少し前、Astroで友達が運営するソフトテニス倶楽部のWEBサイトを構築したことがありました。
+少し前、Astroで友達が運営するソフトテニス倶楽部のWEBサイト構築を手伝ったことがありました。
 
 まったく新しいものを環境構築するのがかなりめんどくさかった（笑）ので、
 「よし、これでいこう」と決めました。
