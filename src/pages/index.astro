@@ -8,14 +8,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section class="hero">
       <div class="hero-content" data-parallax="0.12">
         <span class="label">Creative Journal</span>
-        <h1 class="hero-title">
-          <span class="hero-line"><span>Curiosity,</span></span>
-          <span class="hero-line"><span>Life, and</span></span>
-          <span class="hero-line"><span>Craft.</span></span>
+        <h1 class="hero-title hero-line">
+          <span>Life, and Craft.</span>
         </h1>
         <p class="hero-description reveal">
-          日常とクリエイティブの交差点で、<br />
-          日々のこと、つくることを記録する場所。
+          日常とクリエイティブの交差点で、<br />日々のこと、つくることを記録する場所。
         </p>
       </div>
     </section>
@@ -30,8 +27,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <section class="home-section">
       <div class="section-row reveal" data-parallax="0.04">
-        <h2 class="section-heading">Selected works</h2>
-        <a href="/works/" class="text-link">View all →</a>
+        <h2 class="section-heading">Recent journal</h2>
+        <a href="/journal/" class="text-link">View all →</a>
       </div>
     </section>
 
@@ -39,8 +36,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <section class="home-section">
       <div class="section-row reveal" data-parallax="0.04">
-        <h2 class="section-heading">Recent journal</h2>
-        <a href="/journal/" class="text-link">View all →</a>
+        <h2 class="section-heading">Selected works</h2>
+        <a href="/works/" class="text-link">View all →</a>
       </div>
     </section>
 
@@ -51,8 +48,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="about-content">
           <h2 class="section-heading" style="margin-bottom: 1.5rem;">About</h2>
           <p class="about-text">
-            東京のIT会社に所属して、リモートワークで働いています。
-            本業ではエンジニアとして働きつつ、趣味程度にAIを用いた制作や日常の記録を残せればと思っています～
+            島根県益田市から、リモートワークでエンジニアをしています。落ち着いた日常のなかで、AIを使った制作や暮らしの記録を残しています。
           </p>
         </div>
         <div class="about-link-area">
@@ -72,7 +68,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .hero {
-    padding: 8rem 0 6rem;
+    padding: 4rem 0 3rem;
   }
 
   .hero-title {
@@ -90,7 +86,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--text-muted);
     line-height: 2;
     margin-top: 2.5rem;
-    max-width: 32ch;
   }
 
   .hero-image-wrap {
@@ -150,7 +145,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   @media (max-width: 640px) {
     .hero {
-      padding: 5rem 0 4rem;
+      padding: 3rem 0 2rem;
     }
 
     .home-section {
