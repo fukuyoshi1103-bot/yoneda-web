@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const recentJournal = (await getCollection('journal'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const recentWorks = (await getCollection('works'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+function formatDate(date: Date) {
+  return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+}
+---
+
+<BaseLayout pageTitle="Yoneda — Creative Journal">
+  <div class="home">
+
+    <section class="hero">
+      <div class="hero-content" data-parallax="0.12">
+        <span class="label">Creative Journal</span>
+        <h1 class="hero-title hero-line">
+          <span>Life, and Craft.</span>
+        </h1>
+        <p class="hero-description reveal">
+          日常とクリエイティブの交差点で、<br />日々のこと、つくることを記録する場所。
+        </p>
+      </div>
+    </section>
+
+    <div class="hero-image-wrap reveal">
+      <div class="hero-image-inner" data-parallax="0.08">
+        <img src="/images/hero.webp" alt="" class="hero-image" loading="eager" />
+      </div>
+    </div>
+
+    <hr class="divider line-expand" />
+
+    <section class="home-section">
+      <div class="section-row reveal" data-parallax="0.04">
+        <h2 class="section-heading">Journal</h2>
+        <a href="/journal/" class="text-link">View all →</a>
+      </div>
+      {recentJournal.length > 0 && (
+        <div class="recent-list stagger-children">
+          {recentJournal.map((entry) => (
+            <a href={`/journal/${entry.id}/`} class="recent-item">
+              <time class="recent-date">{formatDate(entry.data.date)}</time>
+              <span class="recent-title">{entry.data.title}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <hr class="divider line-expand" />
+
+    <section class="home-section">
+      <div class="section-row reveal" data-parallax="0.04">
+        <h2 class="section-heading">Works</h2>
+        <a href="/works/" class="text-link">View all →</a>
+      </div>
+      {recentWorks.length > 0 && (
+        <div class="recent-list stagger-children">
+          {recentWorks.map((entry) => (
+            <a href={`/works/${entry.id}/`} class="recent-item">
+              <time class="recent-date">{formatDate(entry.data.date)}</time>
+              <span class="recent-title">{entry.data.title}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <hr class="divider line-expand" />
+
+    <section class="about-teaser">
+      <div class="about-grid reveal">
+        <div class="about-content">
+          <h2 class="section-heading" style="margin-bottom: 1.5rem;">About</h2>
+          <p class="about-text">
+            島根県益田市から、リモートワークでエンジニアをしています。<br />落ち着いた日常のなかで、AIを使った制作や暮らしの記録を残しています。
+          </p>
+        </div>
+        <div class="about-link-area">
+          <a href="/about/" class="text-link">Read more →</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .home {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+  }
+
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-top: 1.5rem;
+  }
+
+  .hero-description {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    line-height: 2;
+    margin-top: 2.5rem;
+  }
+
+  .hero-image-wrap {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    overflow: hidden;
+    margin-top: -2rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-image-inner {
+    overflow: hidden;
+    max-height: 56vh;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 56vh;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
+  }
+
+  .home-section {
+    padding: 4rem 0;
+  }
+
+  .section-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .recent-list {
+    margin-top: 1.5rem;
+  }
+
+  .recent-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .recent-item:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .recent-item:hover {
+    padding-left: 0.5rem;
+  }
+
+  .recent-date {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .recent-title {
+    font-size: 0.9375rem;
+    color: var(--text);
+    transition: color 0.2s ease;
+  }
+
+  .recent-item:hover .recent-title {
+    color: var(--accent);
+  }
+
+  .about-teaser {
+    padding: 4rem 0 2rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: end;
+  }
+
+  .about-text {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 2;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .about-link-area {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding: 3rem 0 2rem;
+    }
+
+    .home-section {
+      padding: 3rem 0;
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .about-link-area {
+      justify-content: flex-start;
+    }
+  }
+</style>
