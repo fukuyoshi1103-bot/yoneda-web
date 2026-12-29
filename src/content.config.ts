@@ -19,6 +19,7 @@ const journal = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
   schema: z.object({
     title: z.string(),
+    description: z.string().optional(),
     date: z.coerce.date(),
     category: z.enum(['daily', 'travel', 'tech', 'reading', 'other']).optional().default('other'),
     tags: z.array(z.string()).optional().default([]),

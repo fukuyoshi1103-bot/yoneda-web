@@ -13,6 +13,18 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 
+// description がない記事は、本文の冒頭から説明文を作る
+const excerpt = (entry.body ?? '')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/^#+ .*$/gm, '')
+  .replace(/[*_`>]/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+const description =
+  entry.data.description ?? (excerpt.length > 110 ? `${excerpt.slice(0, 110)}…` : excerpt);
+
 const categoryLabels: Record<string, string> = {
   daily: 'Daily',
   travel: 'Travel',
@@ -26,7 +38,11 @@ function formatDate(date: Date) {
 }
 ---
 
-<BaseLayout pageTitle={`${entry.data.title} — Journal — Yoneda`}>
+<BaseLayout
+  pageTitle={`${entry.data.title} — Journal — Yoneda`}
+  description={description}
+  article={{ title: entry.data.title, date: entry.data.date }}
+>
   <article class="journal-detail">
 
     <a href="/journal/" class="back-link">← Journal</a>

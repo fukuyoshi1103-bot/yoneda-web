@@ -5,9 +5,43 @@ import Footer from '../components/Footer.astro';
 
 interface Props {
   pageTitle?: string;
+  description?: string;
+  /** 記事ページのときだけ渡す */
+  article?: { title: string; date: Date };
 }
 
-const { pageTitle = 'Yoneda — Creative Journal' } = Astro.props;
+const siteName = 'Yoneda';
+const {
+  pageTitle = 'Yoneda｜新米パパの育児と日常のブログ',
+  description = '新米パパYonedaの個人ブログ。はじめての育児や家族との日常、AIを使ったものづくりの記録をゆるく書いています。',
+  article,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const siteUrl = new URL('/', Astro.site).href;
+const ogImage = new URL('/images/og.jpg', Astro.site).href;
+
+const structuredData = article
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: article.title,
+      description,
+      datePublished: article.date.toISOString(),
+      image: ogImage,
+      inLanguage: 'ja',
+      mainEntityOfPage: canonicalUrl,
+      author: { '@type': 'Person', name: 'Yoneda', url: new URL('/about/', Astro.site).href },
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: siteName,
+      url: siteUrl,
+      inLanguage: 'ja',
+    };
+// 本文中の "<" で script タグが閉じないようにエスケープ
+const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
 
 <!DOCTYPE html>
@@ -22,6 +56,21 @@ const { pageTitle = 'Yoneda — Creative Journal' } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content={article?.title ?? pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {article && <meta property="article:published_time" content={article.date.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
   </head>
   <body>
     <Header />

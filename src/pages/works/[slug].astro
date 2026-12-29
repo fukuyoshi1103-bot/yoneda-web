@@ -18,7 +18,11 @@ function formatDate(date: Date) {
 }
 ---
 
-<BaseLayout pageTitle={`${work.data.title} — Works — Yoneda`}>
+<BaseLayout
+  pageTitle={`${work.data.title} — Works — Yoneda`}
+  description={work.data.description}
+  article={{ title: work.data.title, date: work.data.date }}
+>
   <article class="work-detail">
 
     <a href="/works/" class="back-link">← Works</a>
